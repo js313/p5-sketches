@@ -9,7 +9,7 @@ let controllablePolygon = null;
 let gravity = null;
 
 function windowResized() {
-  createCanvas(windowWidth / 2, windowHeight);
+  resizeCanvas(windowWidth / 2, windowHeight);
   background(bgColor); // to fix color changing on window resize
 }
 
@@ -155,10 +155,6 @@ function draw() {
     //     controllable: true,
     //   })
     // );
-
-    if (polygons[polygons.length - 1].numVertices < 4) console.log("aiusbfwer");
-
-    polygonCount++;
   }
 
   for (let polygon of polygons) {
@@ -183,8 +179,8 @@ function displayFPS() {
 }
 
 function collisionCheck() {
-  for (let i = 0; i < polygonCount; i++) {
-    for (let j = i + 1; j < polygonCount; j++) {
+  for (let i = 0; i < polygons.length; i++) {
+    for (let j = i + 1; j < polygons.length; j++) {
       let { mtv, collisionPoints } =
         satCollision(polygons[i], polygons[j]) ?? {};
       if (mtv) {
@@ -207,16 +203,16 @@ function touchEnded() {
       p5.Vector.sub(createVector(mouseX, mouseY), controllablePolygon.centre)
     );
   }
-  // polygons.push(
-  //   new Polygon({
-  //     centre: createVector(mouseX, mouseY),
-  //     numVertices: Math.floor(random(3, 10)),
-  //     distFromCentre: random(20, 30),
-  //     mass: random(5, 100),
-  //     maxSpeed: random(5, 10),
-  //     elasticity: 0.5,
-  //     controllable: true,
-  //   })
-  // );
-  // polygonCount++;
+  polygons.push(
+    new Polygon({
+      centre: createVector(mouseX, mouseY),
+      numVertices: Math.floor(random(3, 10)),
+      distFromCentre: random(20, 30),
+      mass: random(5, 100),
+      maxSpeed: random(5, 10),
+      elasticity: 0.5,
+      controllable: true,
+    })
+  );
+  polygonCount++;
 }

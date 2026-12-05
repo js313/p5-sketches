@@ -12,7 +12,7 @@ function satCollision(polygon1, polygon2) {
   let mtv = null;
 
   for (let i = 0; i < normals.length; i++) {
-    normal = normals[i];
+    const normal = normals[i];
     let min1 = Infinity,
       max1 = -Infinity;
     polygon1.vertices.forEach((vertex) => {
